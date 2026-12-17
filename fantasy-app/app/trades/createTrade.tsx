@@ -158,56 +158,24 @@ export default function CreateTradePage() {
   }
 
   return (
-    // <<<<<<< Updated upstream
-    //     <View style={styles.page}>
-    // =======
     <View style={{ flex: 1, backgroundColor: COLORS.background }}>
-      {/* >>>>>>> Stashed changes */}
       <ScrollView
         style={styles.page}
         contentContainerStyle={{
           padding: 20,
-          // <<<<<<< Updated upstream
-          // =======
           paddingBottom: 100,
-          // >>>>>>> Stashed changes
         }}
       >
         <View style={styles.section}>
           <View style={styles.stripe} />
-          {/* <<<<<<< Updated upstream
-
-          <Text style={styles.title}>
-            CREATE TRADE
-          </Text>
-
-          <Text style={styles.subtitle}>
-            SELECT OPPONENT
-          </Text>
-======= */}
 
           <Text style={styles.title}>CREATE TRADE</Text>
 
           <Text style={styles.subtitle}>SELECT OPPONENT</Text>
-          {/* >>>>>>> Stashed changes */}
 
           {teams.map((team) => (
             <TouchableOpacity
               key={team.id}
-              // <<<<<<< Updated upstream
-              //               onPress={() =>
-              //                 chooseOpponent(team.id)
-              //               }
-              //               style={[
-              //                 styles.selectableCard,
-              //                 targetTeam === team.id &&
-              //                   styles.selectableCardActive,
-              //               ]}
-              //             >
-              //               <Text style={styles.playerName}>
-              //                 {team.name}
-              //               </Text>
-              // =======
               onPress={() => chooseOpponent(team.id)}
               style={[
                 styles.selectableCard,
@@ -215,55 +183,30 @@ export default function CreateTradePage() {
               ]}
             >
               <Text style={styles.playerName}>{team.name}</Text>
-              {/* >>>>>>> Stashed changes */}
             </TouchableOpacity>
           ))}
         </View>
 
         <View style={styles.section}>
-          {/* <<<<<<< Updated upstream
-          <Text style={styles.subtitle}>
-            PLAYERS YOU OFFER
-          </Text>
-
-          {myPlayers.map((player) =>
-            renderSelectablePlayer(
-              player,
-              offeredPlayers,
-              setOfferedPlayers
-            )
-======= */}
           <Text style={styles.subtitle}>PLAYERS YOU OFFER</Text>
 
           {myPlayers.map(
             (player) =>
               renderSelectablePlayer(player, offeredPlayers, setOfferedPlayers),
-            // >>>>>>> Stashed changes
           )}
         </View>
 
         {targetTeam && (
           <View style={styles.section}>
-            {/* <<<<<<< Updated upstream
-            <Text style={styles.subtitle}>
-              PLAYERS YOU REQUEST
-            </Text>
-======= */}
             <Text style={styles.subtitle}>PLAYERS YOU REQUEST</Text>
-            {/* >>>>>>> Stashed changes */}
 
             {theirPlayers.map(
               (player) =>
                 renderSelectablePlayer(
                   player,
                   requestedPlayers,
-                  // <<<<<<< Updated upstream
-                  //                 setRequestedPlayers
-                  //               )
-                  // =======
                   setRequestedPlayers,
                 ),
-              // >>>>>>> Stashed changes
             )}
           </View>
         )}
@@ -274,13 +217,7 @@ export default function CreateTradePage() {
           style={styles.submitButton}
         >
           <Text style={styles.buttonText}>
-            {/* <<<<<<< Updated upstream
-            {submitting
-              ? "SUBMITTING..."
-              : "SUBMIT TRADE"}
-======= */}
             {submitting ? "SUBMITTING..." : "SUBMIT TRADE"}
-            {/* >>>>>>> Stashed changes */}
           </Text>
         </TouchableOpacity>
       </ScrollView>

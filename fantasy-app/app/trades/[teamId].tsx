@@ -90,50 +90,18 @@ export default function TradesPage() {
   }
 
   return (
-    // <<<<<<< Updated upstream
-    //     <View style={styles.page}>
-    // =======
     <View style={{ flex: 1, backgroundColor: COLORS.background }}>
-      {/* >>>>>>> Stashed changes */}
       <ScrollView
         style={styles.page}
         contentContainerStyle={{
           padding: 20,
-          // <<<<<<< Updated upstream
-          // =======
           paddingBottom: 100,
-          // >>>>>>> Stashed changes
         }}
       >
         {/* HEADER */}
         <View style={styles.header}>
           <View style={styles.stripe} />
 
-          {/* <<<<<<< Updated upstream
-          <Text style={styles.title}>
-            Trades
-          </Text>
-
-          <TouchableOpacity
-            onPress={() =>
-              router.push({
-                pathname:
-                  "/trades/createTrade",
-                params: {
-                  teamId,
-                  leagueId,
-                },
-              })
-            }
-            style={styles.primaryButton}
-          >
-            <Text style={styles.buttonText}>
-              CREATE TRADE
-            </Text>
-          </TouchableOpacity>
-        </View>
-
-======= */}
           <Text style={styles.title}>Trades</Text>
 
           <TouchableOpacity
@@ -152,7 +120,6 @@ export default function TradesPage() {
           </TouchableOpacity>
         </View>
 
-        {/* >>>>>>> Stashed changes */}
         {/* TRADE LIST */}
         {trades.map((trade) => (
           <View
@@ -163,16 +130,9 @@ export default function TradesPage() {
                 borderColor:
                   trade.status === "accepted"
                     ? COLORS.primaryBlue
-                    : // <<<<<<< Updated upstream
-                      //                     : trade.status ===
-                      //                       "rejected"
-                      //                     ? COLORS.primaryRed
-                      //                     : COLORS.border,
-                      // =======
-                      trade.status === "rejected"
+                    : trade.status === "rejected"
                       ? COLORS.primaryRed
                       : COLORS.border,
-                // >>>>>>> Stashed changes
               },
             ]}
           >
@@ -181,67 +141,15 @@ export default function TradesPage() {
                 styles.tradeStripe,
                 {
                   backgroundColor:
-                    // <<<<<<< Updated upstream
-                    //                     trade.status ===
-                    //                     "accepted"
-                    //                       ? COLORS.primaryBlue
-                    //                       : trade.status ===
-                    //                         "rejected"
-                    //                       ? COLORS.primaryRed
-                    //                       : "#64748B",
-                    // =======
                     trade.status === "accepted"
                       ? COLORS.primaryBlue
                       : trade.status === "rejected"
                         ? COLORS.primaryRed
                         : "#64748B",
-                  // >>>>>>> Stashed changes
                 },
               ]}
             />
 
-            {/* <<<<<<< Updated upstream
-            <Text style={styles.tradeTitle}>
-              TRADE #{trade.id}
-            </Text>
-
-            <View style={{ marginBottom: 14 }}>
-              <Text style={styles.tradeSectionTitle}>
-                OFFERING
-              </Text>
-
-              {trade.offered_players.map((player: any) => (
-                <Text
-                  key={player.id}
-                  style={styles.playerText}
-                >
-                  • {player.name} ({player.position})
-                </Text>
-              ))}
-            </View>
-
-            <View style={{ marginBottom: 16 }}>
-              <Text style={styles.tradeSectionTitle}>
-                REQUESTING
-              </Text>
-
-              {trade.requested_players.map((player: any) => (
-                <Text
-                  key={player.id}
-                  style={styles.playerText}
-                >
-                  • {player.name} ({player.position})
-                </Text>
-              ))}
-            </View>
-
-            <Text style={styles.tradeText}>
-              {trade.from_team_name}
-              {" ↔ "}
-              {trade.to_team_name}
-            </Text>
-
-======= */}
             <Text style={styles.tradeTitle}>TRADE #{trade.id}</Text>
 
             <View style={{ marginBottom: 14 }}>
@@ -270,27 +178,16 @@ export default function TradesPage() {
               {trade.to_team_name}
             </Text>
 
-            {/* >>>>>>> Stashed changes */}
             <View
               style={[
                 styles.statusBadge,
                 {
                   backgroundColor:
-                    // <<<<<<< Updated upstream
-                    //                     trade.status ===
-                    //                     "accepted"
-                    //                       ? COLORS.primaryBlue
-                    //                       : trade.status ===
-                    //                         "rejected"
-                    //                       ? COLORS.primaryRed
-                    //                       : "#475569",
-                    // =======
                     trade.status === "accepted"
                       ? COLORS.primaryBlue
                       : trade.status === "rejected"
                         ? COLORS.primaryRed
                         : "#475569",
-                  // >>>>>>> Stashed changes
                 },
               ]}
             >
@@ -300,37 +197,6 @@ export default function TradesPage() {
             </View>
 
             {trade.status === "pending" &&
-              // <<<<<<< Updated upstream
-              //               trade.to_team_id ===
-              //                 Number(teamId) && (
-              //                 <View style={styles.buttonRow}>
-              //                   <TouchableOpacity
-              //                     onPress={() =>
-              //                       handleAccept(trade.id)
-              //                     }
-              //                     style={
-              //                       styles.primaryButtonSmall
-              //                     }
-              //                   >
-              //                     <Text
-              //                       style={styles.buttonText}
-              //                     >
-              //                       ACCEPT
-              //                     </Text>
-              //                   </TouchableOpacity>
-
-              //                   <TouchableOpacity
-              //                     onPress={() =>
-              //                       handleReject(trade.id)
-              //                     }
-              //                     style={styles.redButtonSmall}
-              //                   >
-              //                     <Text
-              //                       style={styles.buttonText}
-              //                     >
-              //                       REJECT
-              //                     </Text>
-              // =======
               trade.to_team_id === Number(teamId) && (
                 <View style={styles.buttonRow}>
                   <TouchableOpacity
@@ -345,7 +211,6 @@ export default function TradesPage() {
                     style={styles.redButtonSmall}
                   >
                     <Text style={styles.buttonText}>REJECT</Text>
-                    {/* >>>>>>> Stashed changes */}
                   </TouchableOpacity>
                 </View>
               )}
