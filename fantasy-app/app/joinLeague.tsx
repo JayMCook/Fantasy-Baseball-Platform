@@ -55,6 +55,10 @@ export default function JoinLeague() {
 
   return (
     <View style={styles.container}>
+      <View style={styles.headerSection}>
+        <Text style={styles.headerTitle}>Join League</Text>
+      </View>
+
       <ScrollView contentContainerStyle={styles.content}>
         <View
           style={[
@@ -135,20 +139,18 @@ const styles = StyleSheet.create({
     padding: 20,
   },
 
-  // The Header of the whole page
+  // The Header of the whole page (matches Create League's title bar)
   headerSection: {
     backgroundColor: COLORS.card,
-    borderBottomWidth: 4,
-    borderBottomColor: COLORS.primaryRed,
-    padding: 24,
-    paddingTop: 40,
-    marginBottom: 20,
+    borderBottomWidth: 2,
+    borderBottomColor: COLORS.border,
+    padding: 20,
   },
 
   headerTitle: {
     color: COLORS.text,
     fontFamily: TYPOGRAPHY.title,
-    fontSize: 32,
+    fontSize: 28,
     textTransform: "uppercase",
     letterSpacing: 2,
   },
