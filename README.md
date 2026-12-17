@@ -16,7 +16,7 @@ A full-stack fantasy baseball application built with React Native and Node.js. U
 - **Snake Draft** — Live drafting interface with state managed on the frontend
 - **Roster Management** — Add/drop players from the waiver wire, set lineups, and manage positions
 - **Trades** — Propose, review, and accept/reject trades with other teams in your league
-- **Live Player Stats** — Daily stat sync powered by the ESPN MLB API via a scheduled cron job (runs nightly at 3 AM)
+- **Live Player Stats** — On-demand stat sync from the ESPN MLB API: tap **Sync Points** on a team page (or pull down to refresh) to score today's games and update the season total. Syncing is manual by design, because the backend runs on Render's free tier, which sleeps when idle, so a scheduled job would not run reliably.
 - **Live Scoreboard** — Real-time MLB game scores pulled from the ESPN API
 
 ---
@@ -35,7 +35,6 @@ A full-stack fantasy baseball application built with React Native and Node.js. U
 - PostgreSQL (via the `pg` driver)
 - Supabase (database hosting)
 - JWT (`jsonwebtoken`) + bcrypt for authentication
-- `node-cron` for scheduled daily stat syncs
 - Axios (ESPN API calls)
 
 **Deployment**
@@ -73,19 +72,18 @@ fantasy-app/
 │   ├── teams.tsx
 │   ├── players.tsx
 │   ├── trades.tsx
-│   ├── user.tsx
-│   └── scheduler.tsx
+│   └── user.tsx
 ├── constants/
 │   └── theme.ts            # App-wide color/style constants
 ├── server/                 # Express backend
-│   ├── server.js           # Entry point + cron job
+│   ├── server.js           # Entry point
 │   ├── config/db.js        # PostgreSQL connection pool
 │   ├── middleware/
 │   │   └── authMiddleware.js  # JWT verification
 │   ├── controllers/
 │   │   ├── authController.js
-│   │   ├── leagueController.js  # Includes syncAllLeagues()
-│   │   ├── teamController.js
+│   │   ├── leagueController.js
+│   │   ├── teamController.js    # Includes syncTeamPoints() (manual stat sync)
 │   │   ├── playerController.js
 │   │   └── tradesController.js
 │   └── routes/

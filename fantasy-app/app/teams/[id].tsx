@@ -60,6 +60,36 @@ const styles = StyleSheet.create({
     fontSize: 36,
     fontFamily: TYPOGRAPHY.title,
   },
+  syncButton: {
+    marginTop: 8,
+    backgroundColor: COLORS.primaryBlue,
+    paddingVertical: 8,
+    paddingHorizontal: 14,
+    borderRadius: 4,
+  },
+  syncButtonText: {
+    color: COLORS.text,
+    fontSize: 12,
+    fontFamily: TYPOGRAPHY.subtitle,
+    letterSpacing: 1,
+  },
+  syncInfo: {
+    marginHorizontal: 20,
+    marginTop: -10,
+    marginBottom: 10,
+  },
+  syncHint: {
+    color: COLORS.faint,
+    fontSize: 12,
+    fontFamily: TYPOGRAPHY.body,
+  },
+  syncStatus: {
+    color: COLORS.muted,
+    fontSize: 10,
+    fontFamily: TYPOGRAPHY.subtitle,
+    letterSpacing: 1,
+    marginTop: 4,
+  },
   categoryHeader: {
     flexDirection: "row",
     alignItems: "center",
@@ -198,11 +228,16 @@ export default function TeamPage() {
   const [leagueDraftedIds, setLeagueDraftedIds] = useState<number[]>([]);
   const [loading, setLoading] = useState(true);
   const [refreshing, setRefreshing] = useState(false);
+  // Points only update when the user syncs (there is no scheduled sync).
+  const [lastSynced, setLastSynced] = useState<Date | null>(null);
+  const [syncError, setSyncError] = useState<string | null>(null);
 
   useFocusEffect(
     useCallback(() => {
       setTeam(null);
       setPlayers([]);
+      setLastSynced(null);
+      setSyncError(null);
       setLoading(true);
       const fetchTeamData = async () => {
         if (!id || !leagueId) return;
@@ -248,6 +283,7 @@ export default function TeamPage() {
 
   const onRefresh = async () => {
     setRefreshing(true);
+    setSyncError(null);
     console.log("Refreshing started...");
 
     try {
@@ -264,10 +300,12 @@ export default function TeamPage() {
       // 3. Update local state to trigger a re-render
       setPlayers(rosterRes.data);
       setTeam(updatedTeamData);
+      setLastSynced(new Date());
 
       console.log("Sync UI Update Complete");
     } catch (err) {
       console.error("Sync failed:", err);
+      setSyncError("Sync failed. Please try again.");
     } finally {
       setRefreshing(false);
     }
@@ -960,19 +998,37 @@ export default function TeamPage() {
             <TouchableOpacity
               onPress={onRefresh}
               disabled={refreshing}
-              style={{ marginTop: 5 }}
+              style={[styles.syncButton, refreshing && { opacity: 0.6 }]}
+              accessibilityRole="button"
+              accessibilityLabel="Sync points with the latest MLB stats"
             >
-              <Text
-                style={{
-                  color: COLORS.faint,
-                  fontSize: 10,
-                  fontFamily: TYPOGRAPHY.subtitle,
-                }}
-              >
-                {refreshing ? "SYNCING..." : "SYNC NOW ↻"}
+              <Text style={styles.syncButtonText}>
+                {refreshing ? "SYNCING..." : "SYNC POINTS ↻"}
               </Text>
             </TouchableOpacity>
           </View>
+        </View>
+
+        {/* Points are synced manually; tell the user how and when */}
+        <View style={styles.syncInfo}>
+          <Text style={styles.syncHint}>
+            Points update when you sync. Tap SYNC POINTS (or pull down) to get
+            the latest MLB stats.
+          </Text>
+          {syncError ? (
+            <Text style={[styles.syncStatus, { color: COLORS.lightRed }]}>
+              {syncError}
+            </Text>
+          ) : (
+            <Text style={styles.syncStatus}>
+              {lastSynced
+                ? `LAST SYNCED ${lastSynced.toLocaleTimeString([], {
+                    hour: "numeric",
+                    minute: "2-digit",
+                  })}`
+                : "NOT SYNCED THIS VISIT"}
+            </Text>
+          )}
         </View>
 
         {/* 3. ROSTER GROUPS */}

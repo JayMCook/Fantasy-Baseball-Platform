@@ -8,8 +8,6 @@ const leagueRoutes = require("./routes/leagueRoutes");
 const teamRoutes = require("./routes/teamRoutes");
 const cors = require("cors");
 const tradeRoutes = require("./routes/tradeRoutes");
-const cron = require("node-cron");
-const { syncAllLeagues } = require("./controllers/leagueController");
 const app = express();
 const axios = require("axios");
 app.use(cors());
@@ -65,15 +63,9 @@ app.get("/protected", authMiddleware, (req, res) => {
   res.json({ message: "You are authenticated", user: req.user });
 });
 
-cron.schedule("0 3 * * *", async () => {
-  console.log("--- CRON: Starting Daily Points Sync ---");
-  try {
-    await syncAllLeagues();
-    console.log("--- CRON: Daily Sync Completed Successfully ---");
-  } catch (err) {
-    console.error("--- CRON: Daily Sync Failed ---", err.message);
-  }
-});
+// Points sync is manual: the team page calls POST /teams/:id/sync.
+// There is no scheduled job, because Render's free tier sleeps when idle
+// and a timed job inside this process would not run reliably.
 
 const PORT = process.env.PORT || 5001;
 
