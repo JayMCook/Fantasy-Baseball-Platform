@@ -396,7 +396,7 @@ const styles = StyleSheet.create({
   container: { flex: 1, padding: 20 },
   header: {
     backgroundColor: COLORS.card,
-    // paddingTop: 60,
+    paddingTop: 20,
     paddingBottom: 20,
     borderBottomWidth: 4,
     borderBottomColor: COLORS.primaryRed,

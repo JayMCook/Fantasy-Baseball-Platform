@@ -185,7 +185,7 @@ const styles = StyleSheet.create({
   },
   header: {
     backgroundColor: COLORS.card,
-    // paddingTop: 60,
+    paddingTop: 25,
     paddingBottom: 25,
     paddingHorizontal: 20,
     borderBottomWidth: 4,
