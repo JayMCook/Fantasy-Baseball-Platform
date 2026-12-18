@@ -48,6 +48,22 @@ app.get("/api/mlb/teams", async (req, res) => {
     res.status(500).json({ error: "Failed to fetch teams" });
   }
 });
+// One MLB team's details. Proxied because ESPN's team endpoint does not
+// allow direct browser requests from other sites (no CORS header).
+app.get("/api/mlb/teams/:id", async (req, res) => {
+  const { id } = req.params;
+  if (!/^\d+$/.test(id)) {
+    return res.status(400).json({ error: "Invalid team id" });
+  }
+  try {
+    const response = await axios.get(
+      `https://site.api.espn.com/apis/site/v2/sports/baseball/mlb/teams/${id}`,
+    );
+    res.json(response.data);
+  } catch (error) {
+    res.status(500).json({ error: "Failed to fetch team" });
+  }
+});
 app.get("/api/mlb/scoreboard", async (req, res) => {
   try {
     const response = await axios.get(

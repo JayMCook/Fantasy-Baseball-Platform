@@ -11,6 +11,7 @@ import {
   View,
 } from "react-native";
 import { COLORS, TYPOGRAPHY } from "../constants/theme";
+import { URL } from "../services/api";
 import Navbar from "./navbar";
 // const styles = StyleSheet.create({
 //   logo: {
@@ -87,9 +88,8 @@ function Team() {
   const fetchTeamInfo = async () => {
     setLoading(true);
     try {
-      const response = await fetch(
-        `https://site.api.espn.com/apis/site/v2/sports/baseball/mlb/teams/${teamID}`,
-      );
+      // Via our backend: ESPN blocks this endpoint for direct browser requests
+      const response = await fetch(`${URL}api/mlb/teams/${teamID}`);
       const data = await response.json();
       setTeam(data.team);
       //   const team = data.
